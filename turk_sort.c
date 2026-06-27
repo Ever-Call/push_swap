@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 11:55:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 14:06:58 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/27 15:51:17 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,19 @@
 
 static void	sort_a_to_b(t_stack **a, t_stack **b, t_dispatch *d)
 {
+	int	size_a;
+
 	dispatcher(get_op(OP_PB), d, a, b);
 	dispatcher(get_op(OP_PB), d, a, b);
-	while (ft_lstsize(*a) > 3)
+	size_a = ft_lstsize(*a);
+	while (size_a > 3)
 	{
 		set_positions(*a);
 		set_positions(*b);
 		set_target_in_b(*a, *b);
 		calculate_cost(a, b);
 		move_cheapest(a, b, d);
+		size_a--;
 	}
 }
 
@@ -30,7 +34,7 @@ static void	sort_b_to_a(t_stack **a, t_stack **b, t_dispatch *d)
 {
 	t_stack	*target;
 	int		size_a;
-	
+
 	while (*b)
 	{
 		set_positions(*a);
@@ -41,9 +45,9 @@ static void	sort_b_to_a(t_stack **a, t_stack **b, t_dispatch *d)
 		while (*a != target)
 		{
 			if (target->pos <= size_a / 2)
-				dispatcher(get_op(OP_RA), d, a, NULL);
+				dispatcher(get_op(OP_RA), d, a, b);
 			else
-				dispatcher(get_op(OP_RRA), d, a, NULL);
+				dispatcher(get_op(OP_RRA), d, a, b);
 		}
 		dispatcher(get_op(OP_PA), d, a, b);
 	}

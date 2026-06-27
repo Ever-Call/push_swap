@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 13:17:33 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/27 14:50:28 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,11 @@ void	create_index(t_stack *stack_a);
 /* Sorting algotithms */
 
 void	sort_three(t_stack **stack_a, t_dispatch *d);
+void	selection_sort(t_stack **stack_a, t_stack **stack_b);
 void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
 
 /* Calculate move */
 
-t_stack	*get_max_node(t_stack *stack);
 void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
 t_op_en	*get_op(t_op_code code);
 void	rotate_both(t_stack **a, t_stack **b, t_stack *cheapest, t_dispatch *d);

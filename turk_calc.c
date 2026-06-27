@@ -6,11 +6,12 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 19:06:32 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 13:49:40 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/27 15:36:58 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 t_stack	*get_min_node(t_stack *stack)
 {
@@ -67,7 +68,10 @@ t_stack	*get_cheapest_node(t_stack *stack)
 			cheapest = stack;
 		}
 		stack = stack->next;
+		printf("DEBUG: Cheapest nbr: %d | Cost A: %d | Cost B: %d\n", 
+			cheapest->nbr, cheapest->cost_a, cheapest->cost_b);
 	}
+
 	return (cheapest);
 }
 

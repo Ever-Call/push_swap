@@ -6,11 +6,12 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 11:42:07 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 13:06:31 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/27 15:48:59 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 void	rotate_both(t_stack **a, t_stack **b, t_stack *cheapest, t_dispatch *d)
 {
@@ -61,8 +62,9 @@ void	move_cheapest(t_stack **a, t_stack **b, t_dispatch *d)
 	t_stack	*cheapest;
 
 	cheapest = get_cheapest_node(*a);
+	printf("DEBUG: Executando movimento");
 	rotate_both(a, b, cheapest, d);
-	finish_a(a, cheapest, d);
-	finish_b(b, cheapest, d);
+	//finish_a(a, cheapest, d);
+	//finish_b(b, cheapest, d);
 	dispatcher(get_op(OP_PB), d, a, b);
 }
