@@ -1,8 +1,10 @@
 NAME = push_swap
 
-SRCS =	init_calc.c init_stack.c validate_base.c dispatcher.c push.c \
-		push_swap.c rotate.c rev_rotate.c swap.c ft_split.c utils.c \
-		utils2.c utils_pos.c utils_stack.c sort_three.c
+SRCS =	dispatcher.c ft_split.c init_calc.c \
+		init_stack.c push_swap.c push.c rev_rotate.c rotate.c \
+		swap.c turk_calc.c turk_sort.c turk_utils.c\
+		turk_utils2.c utils_stack.c utils.c utils2.c \
+		validate_base.c 
 
 OBJS = $(SRCS:.c=.o)
 

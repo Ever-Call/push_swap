@@ -1,26 +1,47 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_three.c                                       :+:      :+:    :+:   */
+/*   utils2.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/19 15:18:34 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/19 16:36:43 by eguedes-         ###   ########.fr       */
+/*   Created: 2026/06/18 10:58:05 by eguedes-          #+#    #+#             */
+/*   Updated: 2026/06/26 13:20:19 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_three(t_stack **stack_a, t_dispatch *d)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	t_stack *highest;
+	if (n == 0)
+		return (0);
+	while ((n -1) > 0 && *s1 == *s2 && *s1)
+	{
+		s1++;
+		s2++;
+		n--;
+	}
+	return ((unsigned char)*s1 - (unsigned char)*s2);
+}
 
-	highest = get_highest_node(*stack_a);
-		if (*stack_a == highest)
-			dispatcher(get_op(OP_RA), d, stack_a, NULL);
-		else if ((*stack_a)->next == highest)
-			dispatcher(get_op(OP_RRA), d, stack_a, NULL);
-	if ((*stack_a)->nbr > (*stack_a)->next->nbr)
-		dispatcher(get_op(OP_SA), d, stack_a, NULL);
+int	ft_sqrt(int nb)
+{
+	int	i;
+	int	j;
+
+	if (nb <= 0)
+		return (0);
+	i = 1;
+	j = 1;
+	while (j < nb)
+	{
+		j = i * i;
+		if (j == nb)
+			return (i);
+		else if (j > nb)
+			return (i - 1);
+		i++;
+	}
+	return (1);
 }
