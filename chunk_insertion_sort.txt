@@ -1,0 +1,73 @@
+Funcao chunkBasedSort(lista)
+    Se lista vazia ou lista.proximo for Nulo entao
+        Retornar lista
+    FimSe
+
+    // Passo 1: Encontrar o tamanho (n), o valor mínimo e máximo
+    n = 0
+    min_val = lista.valor
+    max_val = lista.valor
+    atual = lista
+    Enquanto atual nao for Nulo Faca
+        n = n + 1
+        Se atual.valor < min_val entao min_val = atual.valor
+        Se atual.valor > max_val entao max_val = atual.valor
+        atual = atual.proximo
+    FimEnquanto
+
+    // Se todos os elementos forem iguais
+    Se min_val == max_val entao Retornar lista
+
+    // Passo 2: Inicializar k = teto(raiz_quadrada(n)) blocos
+    k = ParteInteira(RaizQuadrada(n))
+    Se k == 0 entao k = 1
+    
+    Criar um array 'blocos' de tamanho k, preenchido com Nulo (cabeças de listas)
+
+    // Passo 3: Distribuir os elementos nos blocos
+    atual = lista
+    alcance = (max_val - min_val) / k
+    Se alcance == 0 entao alcance = 1 // Evitar divisão por zero se valores forem muito próximos
+
+    Enquanto atual nao for Nulo Faca
+        proximo_nodo = atual.proximo // Salva o próximo antes de desconectar
+        
+        // Calcular o índice do bloco
+        indice_bloco = ParteInteira((atual.valor - min_val) / alcance)
+        Se indice_bloco >= k entao
+            indice_bloco = k - 1 // Garante que o valor máximo caia no último bloco
+        FimSe
+        
+        // Inserir no início da lista do bloco correspondente (O(1))
+        atual.proximo = blocos[indice_bloco]
+        blocos[indice_bloco] = atual
+        
+        atual = proximo_nodo
+    FimEnquanto
+
+    // Passo 4 e 5: Ordenar cada bloco e concatenar tudo
+    nova_lista_cabeca = Nulo
+    nova_lista_cauda = Nulo
+
+    Para i de 0 ate k-1 Faca
+        Se blocos[i] nao for Nulo entao
+            // Ordena o bloco atual (ex: usando Insertion Sort adaptado para lista)
+            bloco_ordenado = insertionSortLista(blocos[i])
+            
+            // Concatena na grande lista resultante
+            Se nova_lista_cabeca == Nulo entao
+                nova_lista_cabeca = bloco_ordenado
+            Senao
+                nova_lista_cauda.proximo = bloco_ordenado
+            FimSe
+            
+            // Avança a cauda até o final do bloco que acabamos de inserir
+            nova_lista_cauda = bloco_ordenado
+            Enquanto nova_lista_cauda.proximo nao for Nulo Faca
+                nova_lista_cauda = nova_lista_cauda.proximo
+            FimEnquanto
+        FimSe
+    FimPara
+
+    Retornar nova_lista_cabeca
+FimFuncao
