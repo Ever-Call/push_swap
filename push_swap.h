@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 14:50:28 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 14:12:56 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,17 +104,16 @@ void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
 
 /* Calculate move */
 
-void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
 t_op_en	*get_op(t_op_code code);
 void	rotate_both(t_stack **a, t_stack **b, t_stack *cheapest, t_dispatch *d);
 void	finish_a(t_stack **a, t_stack *cheapest, t_dispatch *d);
 void	finish_b(t_stack **b, t_stack *cheapest, t_dispatch *d);
 void	move_cheapest(t_stack **a, t_stack **b, t_dispatch *d);
+void	calculate_cost(t_stack **stack_a, t_stack **stack_b);
 void	set_positions(t_stack *a);
 t_stack	*get_min_node(t_stack *stack);
 t_stack	*get_max_node(t_stack *stack);
 t_stack	*get_cheapest_node(t_stack *stack);
-void	calculate_cost(t_stack **stack_a, t_stack **stack_b);
 void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
 void	set_target_in_a(t_stack	*stack_a, t_stack *stack_b);
 

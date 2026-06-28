@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 11:55:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 15:51:17 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 14:13:07 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,20 @@
 
 static void	sort_a_to_b(t_stack **a, t_stack **b, t_dispatch *d)
 {
-	int	size_a;
-
-	dispatcher(get_op(OP_PB), d, a, b);
-	dispatcher(get_op(OP_PB), d, a, b);
-	size_a = ft_lstsize(*a);
-	while (size_a > 3)
+	if (ft_lstsize(*a) > 3)
+	{
+		dispatcher(get_op(OP_PB), d, a, b);
+		dispatcher(get_op(OP_PB), d, a, b);
+	}
+	while (ft_lstsize(*a) > 3)
 	{
 		set_positions(*a);
 		set_positions(*b);
 		set_target_in_b(*a, *b);
 		calculate_cost(a, b);
 		move_cheapest(a, b, d);
-		size_a--;
+		set_positions(*a);
+		set_positions(*b);
 	}
 }
 
@@ -56,19 +57,17 @@ static void	sort_b_to_a(t_stack **a, t_stack **b, t_dispatch *d)
 void	set_positions(t_stack *a)
 {
 	int		i;
-	t_stack	*walker;
 
 	i = 0;
-	walker = a;
-	while (walker)
+	while (a)
 	{
-		walker->pos = i;
+		a->pos = i;
 		i++;
-		walker = walker->next;
+		a = a->next;
 	}
 }
 
-void static	align_final(t_stack **a, t_dispatch *d)
+static void	align_final(t_stack **a, t_dispatch *d)
 {
 	t_stack	*min_node;
 	int		size;

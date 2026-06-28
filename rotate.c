@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 14:12:28 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/19 15:36:14 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 11:46:03 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ static void	rotate(t_stack **top)
 	first = *top;
 	last = get_last_node(*top);
 	*top = first->next;
-	first->next = NULL;
 	last->next = first;
+	first->next = NULL;
 }
 
 void	ra(t_stack **stack_a, t_stack **stack_b)

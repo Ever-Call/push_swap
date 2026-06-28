@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 12:10:51 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 14:03:55 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 14:13:36 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,17 @@
 void	set_target_in_a(t_stack *stack_a, t_stack *stack_b)
 {
 	t_stack	*current_a;
-	t_stack	*current_b;
 	t_stack	*target;
 	long	close_large;
 
-	current_b = stack_b;
-	while (current_b)
+	while (stack_b)
 	{
-		close_large = INT_MAX;
+		close_large = LONG_MAX;
 		target = NULL;
 		current_a = stack_a;
 		while (current_a)
 		{
-			if (current_a->nbr < current_b->nbr && current_a->nbr > close_large)
+			if (current_a->nbr > stack_b->nbr && current_a->nbr < close_large)
 			{
 				close_large = current_a->nbr;
 				target = current_a;
@@ -35,9 +33,9 @@ void	set_target_in_a(t_stack *stack_a, t_stack *stack_b)
 			current_a = current_a->next;
 		}
 		if (target == NULL)
-			target = get_max_node(stack_a);
-		current_b->target = target;
-		current_b = current_b->next;
+			target = get_min_node(stack_a);
+		stack_b->target = target;
+		stack_b = stack_b->next;
 	}
 }
 
@@ -45,6 +43,8 @@ void	sort_three(t_stack **stack_a, t_dispatch *d)
 {
 	t_stack	*highest;
 
+	if (ft_lstsize(*stack_a) != 3)
+		return ;
 	highest = get_max_node(*stack_a);
 	if (*stack_a == highest)
 		dispatcher(get_op(OP_RA), d, stack_a, NULL);

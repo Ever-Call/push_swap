@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:49:45 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/19 16:05:07 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 12:50:21 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ void	free_stack(t_stack **stack)
 	while (*stack)
 	{
 		tmp = (*stack)->next;
-		free(stack);
 		*stack = tmp;
+		free(stack);
 	}
 	*stack = NULL;
 }

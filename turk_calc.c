@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 19:06:32 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 15:36:58 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/28 14:13:48 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,52 +48,30 @@ t_stack	*get_max_node(t_stack *stack)
 t_stack	*get_cheapest_node(t_stack *stack)
 {
 	t_stack	*cheapest;
+	t_stack	*aux;
 	int		min_cost;
 	int		cost_a;
 	int		cost_b;
 
-	cheapest = stack;
+	aux = stack;
 	min_cost = INT_MAX;
-	while (stack)
+	cheapest = NULL;
+	while (aux)
 	{
-		cost_a = stack->cost_a;
+		cost_a = aux->cost_a;
 		if (cost_a < 0)
 			cost_a = cost_a * -1;
-		cost_b = stack->cost_b;
+		cost_b = 0;
 		if (cost_b < 0)
 			cost_b = cost_b * -1;
 		if ((cost_a + cost_b) < min_cost)
 		{
 			min_cost = cost_a + cost_b;
-			cheapest = stack;
+			cheapest = aux;
 		}
-		stack = stack->next;
-		printf("DEBUG: Cheapest nbr: %d | Cost A: %d | Cost B: %d\n", 
-			cheapest->nbr, cheapest->cost_a, cheapest->cost_b);
+		aux = aux->next;
 	}
-
 	return (cheapest);
-}
-
-void	calculate_cost(t_stack **stack_a, t_stack **stack_b)
-{
-	int		size_a;
-	int		size_b;
-	t_stack	*current;
-
-	size_a = ft_lstsize(*stack_a);
-	size_b = ft_lstsize(*stack_b);
-	current = *stack_a;
-	while (current)
-	{
-		current->cost_a = current->pos;
-		if (current->pos > size_a / 2)
-			current->cost_a = (size_a - current->pos) * -1;
-		current->cost_b = current->target->pos;
-		if (current->target->pos > size_b / 2)
-			current->cost_b = (size_b - current->target->pos) * -1;
-		current = current->next;
-	}
 }
 
 void	set_target_in_b(t_stack *stack_a, t_stack *stack_b)
