@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/28 14:29:11 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/06/29 18:01:19 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	print_stacks(t_stack *a, t_stack *b)
 	printf("\n-----------------------\n");
 }
 
-void	get_flags(int *ac, char ***av, t_strategy *strategy, int *bench)
+static int	get_flags(int *ac, char ***av, t_strategy *strategy)
 {
 	while (*ac > 1 && (*av)[1] && (*av)[1][0] == '-' && (*av)[1][1] == '-')
 	{
@@ -44,16 +44,17 @@ void	get_flags(int *ac, char ***av, t_strategy *strategy, int *bench)
 		else if (ft_strncmp((*av)[1], "--adaptive", 11) == 0)
 			*strategy = ADAPTIVE;
 		else if (ft_strncmp((*av)[1], "--bench", 8) == 0)
-			*bench = 1;
+			return (1);
 		(*av)++;
 		(*ac)--;
 	}
+	return (0);
 }
-/*
+
 static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 {
-	int	size;
-	int	disord;
+	int		size;
+	float	disord;
 
 	size = ft_lstsize(*a);
 	disord = compute_disorder(a);
@@ -75,30 +76,26 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 //	else if (strat == SIMPLE)
 //		insertion_sort(a, b, d);
 }
-*/
+
 int	main(int ac, char **av)
 {
 	t_stack		*stack_a;
 	t_stack		*stack_b;
 	t_strategy	strategy;
-	int			bench;
 	t_dispatch	d;
 
 	strategy = ADAPTIVE;
-	bench = 0;
-	d.is_bench = bench;
 	d.counters = NULL;
 	if (ac < 2)
 		return (0);
-	get_flags(&ac, &av, &strategy, &bench);
+	d.is_bench = get_flags(&ac, &av, &strategy);
 	stack_a = put_nbr_stack(ac, av);
 	if (!stack_a)
 		return (1);
 	stack_b = NULL;
-//	selection_sort(&stack_a, &stack_b);
 	create_index(stack_a);
+	set_run(&stack_a, &stack_b, &d, strategy);
 	turk_sort(&stack_a, &stack_b, &d);
-//	print_stacks(stack_a, stack_b);
-//	set_run(&stack_a, &stack_b, &d, strategy);
+	print_stacks(stack_a, stack_b);
 	return (0);
 }
