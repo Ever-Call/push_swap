@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 16:54:21 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 17:32:02 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ int	main(int ac, char **av)
 	stack_b = NULL;
 	create_index(stack_a);
 //	set_run(&stack_a, &stack_b, &d, strategy);
-	quicksort_a(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
+	quicksort(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
 //	chunk(&stack_a, &stack_b, &d);
 //	turk_sort(&stack_a, &stack_b, &d);
 	print_stacks(stack_a, stack_b);

@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 16:39:48 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 18:47:31 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,10 +100,13 @@ void	create_index(t_stack *stack_a);
 /* Sorting algotithms */
 
 void	sort_three(t_stack **stack_a, t_dispatch *d);
+void	short_sort_a(t_stack **a, t_stack **b, int size, t_dispatch *d);
+void	short_sort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	selection_sort(t_stack **stack_a, t_stack **stack_b);
 void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
 void	chunk(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
-void	quicksort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d);
+void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d);
+void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 
 /* Calculate move */
 
@@ -119,8 +122,12 @@ t_stack	*get_max_node(t_stack *stack);
 t_stack	*get_cheapest_node(t_stack *stack);
 void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
 void	set_target_in_a(t_stack	*stack_a, t_stack *stack_b);
-void	chunk(t_stack **stack_a, t_stack **sack_b, t_dispatch *d);
 void	short_path_to_head_in_one_stack(t_stack **stack, t_stack **target);
+void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_gt(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);
 
 /* Operations */
 
