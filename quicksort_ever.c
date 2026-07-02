@@ -1,7 +1,7 @@
 #include "push_swap.h"
 
 void	quicksort_b(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d);
-int 	*get_median(t_stack *stack, int size);
+int 	get_median(t_stack *stack, int size);
 void	short_sort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d);
 void	short_sort_b(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d);
 
@@ -32,13 +32,14 @@ void	quicksort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
 			dispatcher(get_op(OP_RA), d, stack_a, stack_b);// ra(stack_a, stack_b);
 		size_aux--;
 	}
-	if (size < ft_lstsize(*stack_a)) // Isto serve para não gastar movimentos na primeira divisção de elementos entre as duas stacks
+	if (size < (int)ft_lstsize(*stack_a)) // Isto serve para não gastar movimentos na primeira divisção de elementos entre as duas stacks
 	{
 		while(count_ra-- > 0) // count_ra vai ser negativo depois de ser comparado com >0, mas não tem problema
-			dispatcher(get_op(OP_RRA), d,*stack_a,*stack_b);// rra(stack_a, stack_b); // o numero de rra vai ser no maximo n/2 para corrigir o bloco e colocar no topo
+			dispatcher(get_op(OP_RRA), d, stack_a, stack_b);// rra(stack_a, stack_b); // o numero de rra vai ser no maximo n/2 para corrigir o bloco e colocar no topo
 	}
 	quicksort_a(stack_a, stack_b, size - count_pb, d);
 	quicksort_b(stack_a, stack_b, count_pb, d);
+	write(1, "quicksort", 9);
 }
 
 void	quicksort_b(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
@@ -78,7 +79,7 @@ int get_median(t_stack *stack, int size)// por enquanto o calcula da mediana se 
 	t_stack *max;
 
 	if (!stack) // eu acho que este caso é impossivel de acontecer
-		return (NULL);
+		return (0);
 	lower = stack;
 	max = stack;
 	if (!stack->next) // este caso nem deveria ser executado, quem deveria cuidar disto é próprio quicksort

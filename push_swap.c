@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/01 18:27:13 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 16:54:21 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static int	get_flags(int *ac, char ***av, t_strategy *strategy)
 	}
 	return (0);
 }
-
+/*
 static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 {
 	int		size;
@@ -76,7 +76,7 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 //	else if (strat == SIMPLE)
 //		insertion_sort(a, b, d);
 }
-
+*/
 int	main(int ac, char **av)
 {
 	t_stack		*stack_a;
@@ -94,8 +94,9 @@ int	main(int ac, char **av)
 		return (1);
 	stack_b = NULL;
 	create_index(stack_a);
-	set_run(&stack_a, &stack_b, &d, strategy);
-	chunk(&stack_a, &stack_b, &d);
+//	set_run(&stack_a, &stack_b, &d, strategy);
+	quicksort_a(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
+//	chunk(&stack_a, &stack_b, &d);
 //	turk_sort(&stack_a, &stack_b, &d);
 	print_stacks(stack_a, stack_b);
 	return (0);

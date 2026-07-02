@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/01 18:23:19 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 16:39:48 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,8 @@ void	create_index(t_stack *stack_a);
 void	sort_three(t_stack **stack_a, t_dispatch *d);
 void	selection_sort(t_stack **stack_a, t_stack **stack_b);
 void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
+void	chunk(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
+void	quicksort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d);
 
 /* Calculate move */
 

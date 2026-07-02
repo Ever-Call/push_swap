@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 16:52:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/01 18:25:46 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 16:51:44 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,4 +114,5 @@ void	chunk(t_stack **stack_a, t_stack **stack_b, t_dispatch *d)
 		range = i;
 	}
 	selection_sort_max_for_chunk(stack_a, stack_b, d);
+	write(1, "chunk", 5);
 }
