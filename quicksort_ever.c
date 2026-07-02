@@ -18,7 +18,7 @@ void	quicksort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
 	count_pb = 0;
 	count_ra = 0;
 	size_aux = size;
-	median = get(*stack_a, size);
+	median = get_median(*stack_a, size);
 	if (size_aux <= 3)
 	{
 		short_sort_a(stack_a, stack_b, size, d);
@@ -72,7 +72,7 @@ void	quicksort_b(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
 	quicksort_b(stack_a, stack_b, size - count_pa, d);
 }
 
-int *get_median(t_stack *stack, int size)// por enquanto o calcula da mediana se usa indices
+int get_median(t_stack *stack, int size)// por enquanto o calcula da mediana se usa indices
 {
 	t_stack *lower;
 	t_stack *max;
@@ -128,7 +128,7 @@ void	short_sort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
 			dispatcher(get_op(OP_SA), d, stack_a, stack_b);// sa(stack_a, stack_b);
 		}
 		else if (node_1 > node_2 && node_2 < node_3 && node_1 < node_3)
-			sa(stack_a, stack_b);
+			dispatcher(get_op(OP_SA), d, stack_a, stack_b);// sa(stack_a, stack_b);
 		else if (node_1 < node_2 && node_2 > node_3 && node_1 < node_3)
 		{
 			dispatcher(get_op(OP_RA), d, stack_a, stack_b);// ra(stack_a, stack_b);
@@ -138,7 +138,7 @@ void	short_sort_a(t_stack **stack_a, t_stack **stack_b, int size, t_dispatch *d)
 	}
 	if (size == 2)
 	{
-		if ((*stack_a)->index > (*stack_a)->index)
+		if ((*stack_a)->index > (*stack_a)->next->index)
 			dispatcher(get_op(OP_SA), d, stack_a, stack_b);// sa(stack_a, stack_b);
 	}
 }
