@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/29 17:49:38 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/01 18:23:19 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,8 @@ t_stack	*get_max_node(t_stack *stack);
 t_stack	*get_cheapest_node(t_stack *stack);
 void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
 void	set_target_in_a(t_stack	*stack_a, t_stack *stack_b);
+void	chunk(t_stack **stack_a, t_stack **sack_b, t_dispatch *d);
+void	short_path_to_head_in_one_stack(t_stack **stack, t_stack **target);
 
 /* Operations */
 

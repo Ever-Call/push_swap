@@ -4,7 +4,7 @@ SRCS =	dispatcher.c ft_split.c init_calc.c \
 		init_stack.c push_swap.c push.c rev_rotate.c rotate.c \
 		swap.c turk_calc.c turk_sort.c turk_utils.c\
 		turk_utils2.c utils_stack.c utils.c utils2.c \
-		validate_base.c selection_sort.c
+		validate_base.c selection_sort.c chunk_based_sort.c
 
 OBJS = $(SRCS:.c=.o)
 
