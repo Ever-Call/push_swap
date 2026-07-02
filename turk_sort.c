@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 11:55:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 16:52:16 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 18:57:13 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,5 +90,4 @@ void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d)
 	sort_three(a, d);
 	sort_b_to_a(a, b, d);
 	align_final(a, d);
-	write(1, "turk", 4);
 }

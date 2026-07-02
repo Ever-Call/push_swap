@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 18:40:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 18:40:41 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/02 18:58:26 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,6 @@ void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d)
 			dispatcher(get_op(OP_RRA), d, a, b);
 	quicksort(a, b, size - count_pb, d);
 	quicksort_b(a, b, count_pb, d);
-	write(1, "quicksort", 9);
 }
 
 void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d)
