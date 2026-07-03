@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 10:58:05 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/01 16:38:57 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 11:37:38 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,3 +45,11 @@ int	ft_sqrt(int nb)
 	}
 	return (1);
 }
+
+int	ft_isdigit(int c)
+{
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
+}
+

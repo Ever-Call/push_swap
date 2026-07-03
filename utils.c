@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:49:45 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/28 12:50:21 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 12:22:57 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,14 +37,16 @@ void	ft_putstr(char	*str)
 void	free_stack(t_stack **stack)
 {
 	t_stack	*tmp;
+	t_stack	*current;
 
 	if (!stack || !(*stack))
 		return ;
-	while (*stack)
+	current = *stack;
+	while (current)
 	{
-		tmp = (*stack)->next;
-		*stack = tmp;
-		free(stack);
+		tmp = current->next;
+		free(current);
+		current = tmp;
 	}
 	*stack = NULL;
 }

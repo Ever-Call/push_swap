@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:57:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/18 15:39:17 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 12:02:06 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,44 +29,57 @@ void	free_split(char **split)
 
 int	process_split(t_stack **stack_a, char **split)
 {
-	int		j;
 	long	nb;
+	char	**walker;
 
-	j = 0;
-	while (split[j])
+	walker = split;
+	while (*walker)
 	{
-		nb = ft_atol(split[j]);
-		if (nb > INT_MAX || nb < INT_MIN)
+		if (validate_num(*walker) == 0)
 			return (0);
+		nb = ft_atol(*walker);
+		if (nb > INT_MAX || nb < INT_MIN)
+		{
+			exit_error(stack_a, NULL);
+			return (0);
+		}
 		stack_add_bot(stack_a, create_node((int)nb));
-		j++;
+		walker++;
 	}
+	validate_dup(stack_a, NULL);
 	return (1);
 }
 
-t_stack	*put_nbr_stack(int ac, char **av)
+void	while_put(int ac, char **av, t_stack **stack_a)
 {
-	t_stack	*stack_a;
 	char	**split;
 	int		i;
 
 	i = 1;
-	stack_a = NULL;
 	while (i < ac)
 	{
 		split = ft_split(av[i], ' ');
 		if (!split || !split[0])
 		{
 			free_split(split);
-			exit_error(&stack_a, NULL);
+			exit_error(stack_a, NULL);
 		}
-		if (process_split(&stack_a, split) == 0)
+		if (process_split(stack_a, split) == 0)
 		{
 			free_split(split);
-			exit_error(&stack_a, NULL);
+			exit_error(stack_a, NULL);
 		}
 		free_split((split));
 		i++;
 	}
+}
+
+t_stack	*put_nbr_stack(int ac, char **av)
+{
+	t_stack	*stack_a;
+
+	stack_a = NULL;
+	while_put(ac, av, &stack_a);
+	create_index(stack_a);
 	return (stack_a);
 }

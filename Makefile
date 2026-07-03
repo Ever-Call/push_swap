@@ -10,7 +10,7 @@ SRCS =	dispatcher.c ft_split.c init_calc.c \
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 
 all: $(NAME)
 

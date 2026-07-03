@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 18:47:31 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 12:22:23 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,12 +82,13 @@ typedef struct s_dispatch
 {
 	int			is_bench;
 	t_counters	*counters;
+	t_strategy	init_strat;
 }	t_dispatch;
 
 /* Validate input */
 
 int		validate_dup(t_stack **stack_a, t_stack **stack_b);
-int		validate_num(t_stack **stack_a, t_stack **stack_b);
+int		validate_num(char *str);
 
 /* Initialization */
 
@@ -157,6 +158,6 @@ size_t	ft_lstsize(t_stack *stack);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	**ft_split(const char *s, char c);
 int		ft_sqrt(int nb);
-/*int		ft_isdigit(int c);*/
+int		ft_isdigit(int c);
 
 #endif

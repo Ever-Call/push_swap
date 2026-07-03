@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_base.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:05:02 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/18 11:08:52 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 11:56:46 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,17 +31,18 @@ int	validate_dup(t_stack **stack_a, t_stack **stack_b)
 	}
 	return (1);
 }
-/*
-int	validate_num(t_stack **stack_a, t_stack **stack_b)
-{
-	t_stack	*aux;
 
-	aux = *stack_a;
-	while (aux)
+int	validate_num(char *str)
+{
+	if (*str == '-' || *str == '+')
+		str++;
+	if (!*str)
+		return (0);
+	while (*str)
 	{
-		if (ft_isdigit(aux->nbr) == 0)
-			exit_error(stack_a, stack_b);
-		aux = aux->next;
+		if (ft_isdigit(*str) == 0)
+			return (0);
+		str++;
 	}
 	return (1);
-}*/
+}
