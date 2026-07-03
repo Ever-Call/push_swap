@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 16:52:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 18:56:57 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 13:15:16 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static void	selection_sort_max(t_stack **a, t_stack **b, t_dispatch *d)
 	}
 }
 
-void	chunk(t_stack **stack_a, t_stack **stack_b, t_dispatch *d)
+void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_dispatch *d)
 {
 	int		chunk;
 	t_stack	*aux;

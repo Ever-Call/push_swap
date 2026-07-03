@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/03 12:22:23 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/03 13:26:09 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,8 @@ typedef struct s_dispatch
 {
 	int			is_bench;
 	t_counters	*counters;
-	t_strategy	init_strat;
+	float		init_disord;
+	float		current_disord;
 }	t_dispatch;
 
 /* Validate input */
@@ -105,7 +106,7 @@ void	short_sort_a(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	short_sort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	selection_sort(t_stack **stack_a, t_stack **stack_b);
 void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
-void	chunk(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
+void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
 void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 
