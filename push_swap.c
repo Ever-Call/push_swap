@@ -6,15 +6,29 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/03 13:28:50 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/05 12:05:29 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void	print_stacks(t_stack *a, t_stack *b)
+char    *get_strategy_name(t_strategy strat)
 {
+    if (strat == ADAPTIVE)
+        return ("ADAPTIVE");
+    if (strat == SIMPLE)
+        return ("SIMPLE");
+    if (strat == MEDIUM)
+        return ("MEDIUM");
+    if (strat == COMPLEX)
+        return ("COMPLEX");
+    return ("UNKNOWN");
+}
+
+void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
+{
+
 	printf("\n--- ESTADO DA PILHA ---\n");
 	printf("A: ");
 	while (a)
@@ -28,6 +42,8 @@ void	print_stacks(t_stack *a, t_stack *b)
 		printf("%d ", b->nbr);
 		b = b->next;
 	}
+	printf("Desordem inicial = %f%%\n", d->init_disord);
+	printf("Algoritmo final = %s", get_strategy_name(s));
 	printf("\n-----------------------\n");
 }
 
@@ -51,21 +67,16 @@ static int	get_flags(int *ac, char ***av, t_strategy *strategy)
 	return (0);
 }
 
-static void	set_disord(t_stack **a, t_strategy s)
+static t_strategy	calc_adaptive(t_dispatch *d)
 {
-	float	disord;
-	int		size;
-
-	size = ft_lstsize(*a);
-	disord = compute_disorder(a);
-	if (disord == 0)
-		return ;
-	else if (disord < 0.2)
-		s = SIMPLE;
-	else if (disord >= 0.2 && disord < 0.5)
-		s = MEDIUM;
-	else if (disord >= 0.5)
-		s = COMPLEX;
+	if (d->init_disord == 0)
+		return (SIMPLE);
+	else if (d->init_disord < 0.2)
+		return (SIMPLE);
+	else if (d->init_disord >= 0.2 && d->init_disord < 0.5)
+		return (MEDIUM);
+	else
+		return (COMPLEX);
 }
 
 static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
@@ -73,14 +84,13 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 	size_t		size_a;
 
 	size_a = ft_lstsize(*a);
-	set_disord(a, strat);
 	d->init_disord = compute_disorder(a);
 	d->current_disord = d->init_disord;
 	if (d->init_disord == 0)
 		return ;
-//	if (strat == ADAPTIVE)
-//		run_adaptive(a, b, d, strat);
-	else if (strat == COMPLEX)
+	if (strat == ADAPTIVE)
+		strat = calc_adaptive(d);
+	if (strat == COMPLEX)
 		quicksort(a, b, (int)size_a,d);
 	else if (strat == MEDIUM)
 		chunk_sort(a, b, d);
@@ -109,6 +119,6 @@ int	main(int ac, char **av)
 //	quicksort(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
 //	chunk(&stack_a, &stack_b, &d);
 //	turk_sort(&stack_a, &stack_b, &d);
-	print_stacks(stack_a, stack_b);
+	print_stacks(stack_a, stack_b, &d, strategy);
 	return (0);
 }
