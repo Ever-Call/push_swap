@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 18:11:38 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 18:36:51 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/05 13:38:42 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	sort_3_a_sm(t_stack **a, t_stack **b, t_dispatch *d)
 	if (n2 > n3 && n1 > n3)
 	{
 		dispatcher(get_op(OP_RA), d, a, b);
-		dispatcher(get_op(OP_RA), d, a, b);
+		dispatcher(get_op(OP_SA), d, a, b);
 		dispatcher(get_op(OP_RRA), d, a, b);
 		dispatcher(get_op(OP_SA), d, a, b);
 	}
@@ -60,7 +60,7 @@ static void	sort_3_a_sm(t_stack **a, t_stack **b, t_dispatch *d)
 	{
 		dispatcher(get_op(OP_RA), d, a, b);
 		dispatcher(get_op(OP_SA), d, a, b);
-		dispatcher(get_op(OP_SA), d, a, b);
+		dispatcher(get_op(OP_RRA), d, a, b);
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/05 12:05:29 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/05 13:09:08 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,15 @@ char    *get_strategy_name(t_strategy strat)
 
 void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
 {
+	t_stack	*walker;
 
+	walker = a;
 	printf("\n--- ESTADO DA PILHA ---\n");
 	printf("A: ");
-	while (a)
+	while (walker)
 	{
-		printf("%d ", a->nbr);
-		a = a->next;
+		printf("%d ", walker->nbr);
+		walker = walker->next;
 	}
 	printf("\nB: ");
 	while (b)
@@ -42,7 +44,9 @@ void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
 		printf("%d ", b->nbr);
 		b = b->next;
 	}
+	d->current_disord = compute_disorder(&a);
 	printf("Desordem inicial = %f%%\n", d->init_disord);
+	printf("Desordem final = %f%%\n", d->current_disord);
 	printf("Algoritmo final = %s", get_strategy_name(s));
 	printf("\n-----------------------\n");
 }

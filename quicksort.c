@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/02 18:40:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/02 18:58:26 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/05 13:21:22 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,10 +59,12 @@ void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d)
 	int	count_ra;
 	int	median;
 	int	size_aux;
+	int	original_size;
 
 	count_pb = 0;
 	count_ra = 0;
 	size_aux = size;
+	original_size = ft_lstsize(*a);
 	median = get_median(*a, size);
 	if (if_size_3(a, b, size, d))
 		return ;
@@ -73,7 +75,7 @@ void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d)
 		else if ((*a)->index >= median && ++count_ra)
 			dispatcher(get_op(OP_RA), d, a, b);
 	}
-	if (size < (int)ft_lstsize(*a))
+	if (size < original_size)
 		while (count_ra-- > 0)
 			dispatcher(get_op(OP_RRA), d, a, b);
 	quicksort(a, b, size - count_pb, d);
@@ -86,12 +88,14 @@ void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d)
 	int	count_rb;
 	int	size_aux;
 	int	median;
+	int	original_size;
 
 	if (if_size_3b(a, b, size, d))
 		return ;
 	count_pa = 0;
 	count_rb = 0;
 	size_aux = size;
+	original_size = ft_lstsize(*b);
 	median = get_median(*b, size);
 	while (size_aux-- > 0)
 	{
@@ -100,8 +104,9 @@ void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d)
 		else if ((*b)->index <= median && ++count_rb)
 			dispatcher(get_op(OP_RB), d, a, b);
 	}
-	while (count_rb-- > 0)
-		dispatcher(get_op(OP_RRB), d, a, b);
+	if (size < original_size)
+		while (count_rb-- > 0)
+			dispatcher(get_op(OP_RRB), d, a, b);
 	quicksort(a, b, count_pa, d);
 	quicksort_b(a, b, size - count_pa, d);
 }
