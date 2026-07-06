@@ -18,6 +18,7 @@
 # include <stddef.h>
 # include <limits.h>
 # include <stdio.h>
+# include <stdarg.h> // novo
 
 typedef struct s_stack
 {
@@ -64,47 +65,47 @@ typedef struct s_op_en
 
 typedef struct s_counters
 {
-	int	*sa;
-	int	*sb;
-	int	*ss;
-	int	*pa;
-	int	*pb;
-	int	*ra;
-	int	*rb;
-	int	*rr;
-	int	*rra;
-	int	*rrb;
-	int	*rrr;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 	int	total;
 }	t_counters;
 
 typedef struct s_dispatch
 {
 	int			is_bench;
-	t_counters	*counters;
+	t_counters	counters;
 	float		init_disord;
 	float		current_disord;
 }	t_dispatch;
 
 /* Validate input */
 
-int		validate_dup(t_stack **stack_a, t_stack **stack_b);
-int		validate_num(char *str);
+int		validate_dup(t_stack **stack_a, t_stack **stack_b);// utilizado em 1 arquivo
+int		validate_num(char *str);// utilizado em 1 arquivo
 
 /* Initialization */
 
-t_stack	*put_nbr_stack(int ac, char **av);
-void	create_index(t_stack *stack_a);
-float	compute_disorder(t_stack **stack_a);
-void	run_strategy(t_stack **stack_a, t_strategy strategy);
-void	create_index(t_stack *stack_a);
+t_stack	*put_nbr_stack(int ac, char **av);// utilizado em 1 arquivo
+void	create_index(t_stack *stack_a);// utilizado em 2 arquivo ???
+float	compute_disorder(t_stack **stack_a);// utilizado em 2 arquivo ???
+void	run_strategy(t_stack **stack_a, t_strategy strategy);//não tem código fonte
+void	create_index(t_stack *stack_a);// função repetida
 
 /* Sorting algotithms */
 
 void	sort_three(t_stack **stack_a, t_dispatch *d);
 void	short_sort_a(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	short_sort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
-void	selection_sort(t_stack **stack_a, t_stack **stack_b);
+void	selection_sort(t_stack **a, t_stack **b, t_dispatch *d);
 void	turk_sort(t_stack **a, t_stack **b, t_dispatch *d);
 void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
 void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d);
@@ -113,23 +114,22 @@ void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 /* Calculate move */
 
 t_op_en	*get_op(t_op_code code);
-void	rotate_both(t_stack **a, t_stack **b, t_stack *cheapest, t_dispatch *d);
-void	finish_a(t_stack **a, t_stack *cheapest, t_dispatch *d);
-void	finish_b(t_stack **b, t_stack *cheapest, t_dispatch *d);
-void	move_cheapest(t_stack **a, t_stack **b, t_dispatch *d);
-void	calculate_cost(t_stack **stack_a, t_stack **stack_b);
-void	set_positions(t_stack *a);
-t_stack	*get_min_node(t_stack *stack);
-t_stack	*get_max_node(t_stack *stack);
-t_stack	*get_cheapest_node(t_stack *stack);
-void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);
-void	set_target_in_a(t_stack	*stack_a, t_stack *stack_b);
-void	short_path_to_head_in_one_stack(t_stack **stack, t_stack **target);
-void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);
-void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);
-void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);
-void	sort_3_b_gt(t_stack **a, t_stack **b, t_dispatch *d);
-void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);
+void	rotate_both(t_stack **a, t_stack **b, t_stack *cheapest, t_dispatch *d); //turk_utils.c
+void	finish_a(t_stack **a, t_stack *cheapest, t_dispatch *d);// turk_utils.c
+void	finish_b(t_stack **b, t_stack *cheapest, t_dispatch *d);// turk_utils.c
+void	move_cheapest(t_stack **a, t_stack **b, t_dispatch *d);// turk_utils.c
+void	calculate_cost(t_stack **stack_a, t_stack **stack_b);// turk_utils.c
+void	set_positions(t_stack *a);// turk_sort.c
+t_stack	*get_min_node(t_stack *stack);// turk_calc.c
+t_stack	*get_max_node(t_stack *stack);// turk_calc.c
+t_stack	*get_cheapest_node(t_stack *stack);// turk_calc.c
+void	set_target_in_b(t_stack *stack_a, t_stack *stack_b);// turk_calc.c
+void	set_target_in_a(t_stack	*stack_a, t_stack *stack_b);// turk_utils2.c
+void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
+void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
+void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
+void	sort_3_b_gt(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
+void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
 
 /* Operations */
 
@@ -148,17 +148,22 @@ void	pb(t_stack **stack_a, t_stack **stack_b);
 
 /* Utils */
 
-void	exit_error(t_stack **stack_a, t_stack **stack_b);
-void	ft_putstr(char *str);
-void	free_stack(t_stack **stack);
-long	ft_atol(const char *nptr);
-t_stack	*get_last_node(t_stack *node);
-void	stack_add_bot(t_stack **stack, t_stack *new);
-t_stack	*create_node(int nbr);
-size_t	ft_lstsize(t_stack *stack);
+void	exit_error(t_stack **stack_a, t_stack **stack_b);// usado em mais de 1 arquivo
+void	ft_putstr(char *str);// apenas declarado em utils.c
+void	free_stack(t_stack **stack);// apenas declarado em utils.c
+long	ft_atol(const char *nptr);// apenas declarado em utils.c
+t_stack	*get_last_node(t_stack *node);// apenas declarado em utils.c
+void	stack_add_bot(t_stack **stack, t_stack *new);// apenas declarado em utils_stack.c
+t_stack	*create_node(int nbr);// usado em mais de 1 arquivo
+size_t	ft_lstsize(t_stack *stack);// usado em 1 arquivo
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	**ft_split(const char *s, char c);
-int		ft_sqrt(int nb);
-int		ft_isdigit(int c);
+int		ft_sqrt(int nb);// existe uma função parecida, um pouco diferente, em quicksort.c
+int		ft_isdigit(int c);//acho que pode apagar
+int		f_to_decimal(float num);// usado em ft_printf para disorder
+int		f_to_integer(float num);// usado em ft_printf para disorder
+
+/* mini printf*/
+int		print(const char *format, ...);
 
 #endif

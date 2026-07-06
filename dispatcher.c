@@ -46,27 +46,27 @@ static void	increment_counter(t_counters *c, t_op_code code)
 {
 	c->total++;
 	if (code == OP_SA)
-		(*c->sa)++;
+		(c->sa)++;
 	else if (code == OP_SB)
-		(*c->sb)++;
+		(c->sb)++;
 	else if (code == OP_SS)
-		(*c->ss)++;
+		(c->ss)++;
 	else if (code == OP_RA)
-		(*c->ra)++;
+		(c->ra)++;
 	else if (code == OP_RB)
-		(*c->rb)++;
+		(c->rb)++;
 	else if (code == OP_RR)
-		(*c->rr)++;
+		(c->rr)++;
 	else if (code == OP_RRA)
-		(*c->rra)++;
+		(c->rra)++;
 	else if (code == OP_RRB)
-		(*c->rrb)++;
+		(c->rrb)++;
 	else if (code == OP_RRR)
-		(*c->rrr)++;
+		(c->rrr)++;
 	else if (code == OP_PA)
-		(*c->pa)++;
+		(c->pa)++;
 	else if (code == OP_PB)
-		(*c->pb)++;
+		(c->pb)++;
 }
 
 void	dispatcher(t_op_en *entry, t_dispatch *d, t_stack **a, t_stack **b)
@@ -74,12 +74,10 @@ void	dispatcher(t_op_en *entry, t_dispatch *d, t_stack **a, t_stack **b)
 	if (!entry || !entry->func)
 		return ;
 	entry->func(a, b);
-	if (d && d->is_bench == 0 && entry->name)
-		putendl_fd(entry->name, 1);
-	if (d && d->counters)
+	if (d && entry->name)
 	{
-		if (!d->counters)
-			return ;
-		increment_counter(d->counters, entry->code);
+		if (d->is_bench == 0)
+			putendl_fd(entry->name, 1);
+		increment_counter(&d->counters, entry->code);
 	}
 }

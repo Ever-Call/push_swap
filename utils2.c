@@ -52,3 +52,21 @@ int	ft_isdigit(int c)
 		return (1);
 	return (0);
 }
+
+int	f_to_decimal(float num)
+{
+	int	decimal;
+
+	num = num * 100;
+	num = num - (int)(num);
+	decimal = num * 100;
+	return (decimal);
+}
+
+int	f_to_integer(float num)
+{
+	int	integer;
+
+	integer = num * 100;
+	return (integer);
+}

@@ -13,17 +13,47 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-char    *get_strategy_name(t_strategy strat)
+char	*get_strategy_name(t_strategy strat)
 {
-    if (strat == ADAPTIVE)
-        return ("ADAPTIVE");
-    if (strat == SIMPLE)
-        return ("SIMPLE");
-    if (strat == MEDIUM)
-        return ("MEDIUM");
-    if (strat == COMPLEX)
-        return ("COMPLEX");
-    return ("UNKNOWN");
+	if (strat == ADAPTIVE)
+		return ("ADAPTIVE");
+	if (strat == SIMPLE)
+		return ("SIMPLE");
+	if (strat == MEDIUM)
+		return ("MEDIUM");
+	if (strat == COMPLEX)
+		return ("COMPLEX");
+	return ("UNKNOWN");
+}
+// esta função precisa sair no canal 2 que é equivalente ao stderr, pra precisamos fazer
+// uma pequena mudança na ft_printf, mexer em write...
+static void	bench(t_dispatch *d, t_strategy strategy)
+{
+	char		*str;
+	int			total;
+	t_counters	c;
+
+	c = d->counters;
+	total = c.sa + c.sb + c.ss + c.pa + c.pb + c.ra
+		+ c.rb + c.rr + c.rra + c.rrb + c.rrr;
+	if (d->init_disord < 0.2)
+		str = "Adaptive / O(n^2)";
+	else if (d->init_disord >= 0.2 && d->init_disord < 0.5)
+		str = "Adaptive / O(n√n)";
+	else if (d->init_disord >= 0.5)
+		str = "Adaptive / O(nlogn)";
+	if (strategy == SIMPLE)
+		str = "Simple / O(n^2)";
+	if (strategy == MEDIUM)
+		str = "Medium / O(n√n)";
+	if (strategy == COMPLEX)
+		str = "Complex / O(nlogn)";
+	print("[BENCH] disorder: %d,%d%"
+		"\n[BENCH] strategy: %s\n[BENCH] Total ops: %d"
+		"\n[BENCH] sa: %d sb: %d ss: %d pa: %d pb: %d"
+		"\n[BENCH] ra: %d rb: %d rr: %d rra: %d rrb: %d: rrr: %d\n",
+		f_to_integer(d->init_disord), f_to_decimal(d->init_disord), str, total,
+		c.sa, c.sb, c.ss, c.pa, c.pb, c.ra, c.rb, c.rr, c.rra, c.rrb, c.rrr);
 }
 
 void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
@@ -51,7 +81,7 @@ void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
 	printf("\n-----------------------\n");
 }
 
-static int	get_flags(int *ac, char ***av, t_strategy *strategy)
+static void	get_flags(int *ac, char ***av, t_strategy *strategy, t_dispatch *d)
 {
 	while (*ac > 1 && (*av)[1] && (*av)[1][0] == '-' && (*av)[1][1] == '-')
 	{
@@ -64,11 +94,10 @@ static int	get_flags(int *ac, char ***av, t_strategy *strategy)
 		else if (ft_strncmp((*av)[1], "--adaptive", 11) == 0)
 			*strategy = ADAPTIVE;
 		else if (ft_strncmp((*av)[1], "--bench", 8) == 0)
-			return (1);
+			d->is_bench = 1;
 		(*av)++;
 		(*ac)--;
 	}
-	return (0);
 }
 
 static t_strategy	calc_adaptive(t_dispatch *d)
@@ -95,11 +124,11 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 	if (strat == ADAPTIVE)
 		strat = calc_adaptive(d);
 	if (strat == COMPLEX)
-		quicksort(a, b, (int)size_a,d);
+		quicksort(a, b, (int)size_a, d);
 	else if (strat == MEDIUM)
 		chunk_sort(a, b, d);
 	else if (strat == SIMPLE)
-		turk_sort(a, b, d);
+		selection_sort(a, b, d);
 	return ;
 }
 
@@ -111,18 +140,20 @@ int	main(int ac, char **av)
 	t_dispatch	d;
 
 	strategy = ADAPTIVE;
-	d.counters = NULL;
 	if (ac < 2)
 		return (0);
-	d.is_bench = get_flags(&ac, &av, &strategy);
+	get_flags(&ac, &av, &strategy, &d);
 	stack_a = put_nbr_stack(ac, av);
-	if (!stack_a)
+	if (!stack_a) // ?
 		return (1);
 	stack_b = NULL;
 	set_run(&stack_a, &stack_b, &d, strategy);
 //	quicksort(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
 //	chunk(&stack_a, &stack_b, &d);
 //	turk_sort(&stack_a, &stack_b, &d);
-	print_stacks(stack_a, stack_b, &d, strategy);
+	// print_stacks(stack_a, stack_b, &d, strategy);
+	if (d.is_bench)
+		bench(&d, strategy);
+	printf("\nDesordem final = %f%%\n", compute_disorder(&stack_a));
 	return (0);
 }

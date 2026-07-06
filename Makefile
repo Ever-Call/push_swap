@@ -5,7 +5,8 @@ SRCS =	dispatcher.c ft_split.c init_calc.c \
 		swap.c turk_calc.c turk_sort.c turk_utils.c\
 		turk_utils2.c utils_stack.c utils.c utils2.c \
 		validate_base.c selection_sort.c chunk_based_sort.c \
-		quicksort.c short_sort_a.c short_sort_b.c short_sort_b_utils.c
+		quicksort.c short_sort_a.c short_sort_b.c short_sort_b_utils.c \
+		mini_printf.c
 
 OBJS = $(SRCS:.c=.o)
 
