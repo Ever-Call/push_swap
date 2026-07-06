@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:49:45 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 16:57:09 by ecallisa         ###   ########.fr       */
+/*   Updated: 2026/07/06 19:40:30 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	exit_error(t_stack **stack_a, t_stack **stack_b)
 {
-	if (stack_a)
+	if (stack_a && *stack_a)
 		free_stack(stack_a);
-	if (stack_b)
+	if (stack_b && *stack_b)
 		free_stack(stack_b);
 	write(2, "Error\n", 6);
 	exit(1);
@@ -39,7 +39,7 @@ void	free_stack(t_stack **stack)
 	t_stack	*tmp;
 	t_stack	*current;
 
-	if (!stack || !(*stack))
+	if (!stack || !*stack)
 		return ;
 	current = *stack;
 	while (current)

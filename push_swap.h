@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 18:36:39 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 19:24:41 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ typedef struct s_dispatch
 
 /* Validate input */
 
-int		validate_dup(t_stack **stack_a, t_stack **stack_b, char **split);
+int		validate_dup(t_stack **stack_a);
 int		validate_num(char *str);
 
 /* Initialization */
