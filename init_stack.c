@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:57:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 17:59:47 by ecallisa         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:48:28 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ char	**while_put(int ac, char **av, t_stack **stack_a)
 			free_split(split);
 			exit_error(stack_a, NULL);
 		}
-		free_split((split));
 		i++;
 	}
 	return (split);

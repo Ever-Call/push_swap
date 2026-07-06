@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 18:34:57 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:50:06 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,6 +144,5 @@ int	main(int ac, char **av)
 	ft_lstclear(&stack_a);
 	if (d.is_bench)
 		bench(&d, strategy);
-	printf("\nDesordem final = %f%%\n", compute_disorder(&stack_a));
 	return (0);
 }
