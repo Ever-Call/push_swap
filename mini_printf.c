@@ -1,9 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mini_printf.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 18:33:01 by eguedes-          #+#    #+#             */
+/*   Updated: 2026/07/06 18:36:18 by eguedes-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-void	ft_putchar(unsigned char c)
-{
-	write(2, &c, 1);
-}
+#include "push_swap.h"
 
 static void	ft_putnbr(long nbr, int *count)
 {
@@ -46,7 +53,6 @@ static int	printstr(const char **format, char *str)
 	*format += 2;
 	return (i);
 }
-
 
 static int	process_format(const char **format, va_list args)
 {

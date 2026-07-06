@@ -3,18 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 18:02:33 by ecallisa         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:34:57 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-// esta função precisa sair no canal 2 que é equivalente ao stderr, pra precisamos fazer
-// uma pequena mudança na ft_printf, mexer em write...
 static void	bench(t_dispatch *d, t_strategy strategy)
 {
 	char		*str;
@@ -125,18 +123,6 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 	return ;
 }
 
-void	ft_lstclear(t_stack **lst)
-{
-	t_stack	*temp;
-
-	if (!lst || !*lst)
-		return ;
-	temp = *lst;
-	ft_lstclear(&temp->next);
-	free(temp);
-	*lst = NULL;
-}
-
 int	main(int ac, char **av)
 {
 	t_stack		*stack_a;
@@ -151,15 +137,11 @@ int	main(int ac, char **av)
 	if (!get_flags(&ac, &av, &strategy, &d))
 		exit_error(NULL, NULL);
 	stack_a = put_nbr_stack(ac, av);
-	if (!stack_a) // ?
+	if (!stack_a)
 		return (1);
 	stack_b = NULL;
 	set_run(&stack_a, &stack_b, &d, strategy);
 	ft_lstclear(&stack_a);
-//	quicksort(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
-//	chunk(&stack_a, &stack_b, &d);
-//	turk_sort(&stack_a, &stack_b, &d);
-	// print_stacks(stack_a, stack_b, &d, strategy);
 	if (d.is_bench)
 		bench(&d, strategy);
 	printf("\nDesordem final = %f%%\n", compute_disorder(&stack_a));

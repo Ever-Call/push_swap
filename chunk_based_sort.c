@@ -6,29 +6,26 @@
 /*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 16:52:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/03 13:15:16 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:33:53 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// função parecido dentro selection_sort.c!! este só mexe na stack_b
 void	rb_or_rrb_n_times(t_stack **a, t_stack **b, int n, t_dispatch *d)
 {
 	while (n > 0)
 	{
-		dispatcher(get_op(OP_RB), d, a, b);//rb(a, NULL);
+		dispatcher(get_op(OP_RB), d, a, b);
 		n--;
 	}
 	while (n < 0)
 	{
-		dispatcher(get_op(OP_RRB), d, a, b);//rrb(a, NULL);
+		dispatcher(get_op(OP_RRB), d, a, b);
 		n++;
 	}
 }
 
-
-// short_path diferente do selection_sort!! este só mexe na stack_b
 static void	short_path(t_stack **b, t_stack **a, t_stack **targ, t_dispatch *d)
 {
 	t_stack	*aux;

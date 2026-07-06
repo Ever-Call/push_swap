@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 18:00:07 by ecallisa         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:36:39 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stddef.h>//
-# include <limits.h>//
+# include <stddef.h>
+# include <limits.h>
 # include <stdarg.h>
 
 typedef struct s_stack
@@ -109,11 +109,11 @@ void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 /* Calculate move */
 
 t_op_en	*get_op(t_op_code code);
-void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
-void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
-void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
-void	sort_3_b_gt(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
-void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);//short_sort_b_utils.c
+void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_gt(t_stack **a, t_stack **b, t_dispatch *d);
+void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);
 
 /* Operations */
 
@@ -133,19 +133,21 @@ void	pb(t_stack **stack_a, t_stack **stack_b);
 /* Utils */
 
 void	exit_error(t_stack **stack_a, t_stack **stack_b);
-void	free_stack(t_stack **stack);// usado
-long	ft_atol(const char *nptr);// usado
-t_stack	*get_last_node(t_stack *node);// apenas declarado em utils.c
-void	stack_add_bot(t_stack **stack, t_stack *new);// usado
-t_stack	*create_node(int nbr);// usado em mais de 1 arquivo
-size_t	ft_lstsize(t_stack *stack);// usado em 1 arquivo
-int		ft_strncmp(const char *s1, const char *s2, size_t n);//usado
-char	**ft_split(const char *s, char c);//usado
-int		ft_sqrt(int nb);// usado
-int		ft_isdigit(int c);// usado
-int		f_to_decimal(float num);// usado em ft_printf para disorder
-int		f_to_integer(float num);// usado em ft_printf para disorder
+void	free_stack(t_stack **stack);
+long	ft_atol(const char *nptr);
+t_stack	*get_last_node(t_stack *node);
+void	stack_add_bot(t_stack **stack, t_stack *new);
+t_stack	*create_node(int nbr);
+size_t	ft_lstsize(t_stack *stack);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
+char	**ft_split(const char *s, char c);
+int		ft_sqrt(int nb);
+int		ft_isdigit(int c);
+int		f_to_decimal(float num);
+int		f_to_integer(float num);
 void	free_split(char **split);
+void	ft_lstclear(t_stack **lst);
+void	ft_putchar(unsigned char c);
 
 /* mini printf*/
 int		print(const char *format, ...);

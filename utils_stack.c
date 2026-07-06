@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_stack.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:38:39 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/19 16:16:27 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:36:25 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,21 @@ size_t	ft_lstsize(t_stack *stack)
 		stack = stack->next;
 	}
 	return (i);
+}
+
+void	ft_lstclear(t_stack **lst)
+{
+	t_stack	*temp;
+
+	if (!lst || !*lst)
+		return ;
+	temp = *lst;
+	ft_lstclear(&temp->next);
+	free(temp);
+	*lst = NULL;
+}
+
+void	ft_putchar(unsigned char c)
+{
+	write(2, &c, 1);
 }
