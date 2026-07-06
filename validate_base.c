@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   validate_base.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:05:02 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/03 11:56:46 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:00:00 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	validate_dup(t_stack **stack_a, t_stack **stack_b)
+int	validate_dup(t_stack **stack_a, t_stack **stack_b, char **split)
 {
 	t_stack	*current;
 	t_stack	*aux;
@@ -24,7 +24,10 @@ int	validate_dup(t_stack **stack_a, t_stack **stack_b)
 		while (aux)
 		{
 			if (current->nbr == aux->nbr)
+			{
+				free_split(split);
 				exit_error(stack_a, stack_b);
+			}
 			aux = aux->next;
 		}
 		current = current->next;

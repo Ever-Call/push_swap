@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:57:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/03 12:02:06 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 17:59:47 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,18 @@ int	process_split(t_stack **stack_a, char **split)
 		nb = ft_atol(*walker);
 		if (nb > INT_MAX || nb < INT_MIN)
 		{
+			free_split(split);
 			exit_error(stack_a, NULL);
 			return (0);
 		}
 		stack_add_bot(stack_a, create_node((int)nb));
 		walker++;
 	}
-	validate_dup(stack_a, NULL);
+	validate_dup(stack_a, NULL, split);
 	return (1);
 }
 
-void	while_put(int ac, char **av, t_stack **stack_a)
+char	**while_put(int ac, char **av, t_stack **stack_a)
 {
 	char	**split;
 	int		i;
@@ -72,14 +73,17 @@ void	while_put(int ac, char **av, t_stack **stack_a)
 		free_split((split));
 		i++;
 	}
+	return (split);
 }
 
 t_stack	*put_nbr_stack(int ac, char **av)
 {
 	t_stack	*stack_a;
+	char	**split;
 
 	stack_a = NULL;
-	while_put(ac, av, &stack_a);
+	split = while_put(ac, av, &stack_a);
+	free_split(split);
 	create_index(stack_a);
 	return (stack_a);
 }

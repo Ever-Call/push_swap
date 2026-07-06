@@ -3,28 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/05 13:09:08 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 18:02:33 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-char	*get_strategy_name(t_strategy strat)
-{
-	if (strat == ADAPTIVE)
-		return ("ADAPTIVE");
-	if (strat == SIMPLE)
-		return ("SIMPLE");
-	if (strat == MEDIUM)
-		return ("MEDIUM");
-	if (strat == COMPLEX)
-		return ("COMPLEX");
-	return ("UNKNOWN");
-}
 // esta função precisa sair no canal 2 que é equivalente ao stderr, pra precisamos fazer
 // uma pequena mudança na ft_printf, mexer em write...
 static void	bench(t_dispatch *d, t_strategy strategy)
@@ -56,32 +44,32 @@ static void	bench(t_dispatch *d, t_strategy strategy)
 		c.sa, c.sb, c.ss, c.pa, c.pb, c.ra, c.rb, c.rr, c.rra, c.rrb, c.rrr);
 }
 
-void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
-{
-	t_stack	*walker;
+// void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
+// {
+// 	t_stack	*walker;
 
-	walker = a;
-	printf("\n--- ESTADO DA PILHA ---\n");
-	printf("A: ");
-	while (walker)
-	{
-		printf("%d ", walker->nbr);
-		walker = walker->next;
-	}
-	printf("\nB: ");
-	while (b)
-	{
-		printf("%d ", b->nbr);
-		b = b->next;
-	}
-	d->current_disord = compute_disorder(&a);
-	printf("Desordem inicial = %f%%\n", d->init_disord);
-	printf("Desordem final = %f%%\n", d->current_disord);
-	printf("Algoritmo final = %s", get_strategy_name(s));
-	printf("\n-----------------------\n");
-}
+// 	walker = a;
+// 	printf("\n--- ESTADO DA PILHA ---\n");
+// 	printf("A: ");
+// 	while (walker)
+// 	{
+// 		printf("%d ", walker->nbr);
+// 		walker = walker->next;
+// 	}
+// 	printf("\nB: ");
+// 	while (b)
+// 	{
+// 		printf("%d ", b->nbr);
+// 		b = b->next;
+// 	}
+// 	d->current_disord = compute_disorder(&a);
+// 	printf("Desordem inicial = %f%%\n", d->init_disord);
+// 	printf("Desordem final = %f%%\n", d->current_disord);
+// 	printf("Algoritmo final = %s", get_strategy_name(s));
+// 	printf("\n-----------------------\n");
+// }
 
-static void	get_flags(int *ac, char ***av, t_strategy *strategy, t_dispatch *d)
+static int	get_flags(int *ac, char ***av, t_strategy *strategy, t_dispatch *d)
 {
 	while (*ac > 1 && (*av)[1] && (*av)[1][0] == '-' && (*av)[1][1] == '-')
 	{
@@ -95,9 +83,14 @@ static void	get_flags(int *ac, char ***av, t_strategy *strategy, t_dispatch *d)
 			*strategy = ADAPTIVE;
 		else if (ft_strncmp((*av)[1], "--bench", 8) == 0)
 			d->is_bench = 1;
+		else
+			return (0);
 		(*av)++;
+		if (!(*av)[1])
+			exit_error(NULL, NULL);
 		(*ac)--;
 	}
+	return (1);
 }
 
 static t_strategy	calc_adaptive(t_dispatch *d)
@@ -132,6 +125,18 @@ static void	set_run(t_stack **a, t_stack **b, t_dispatch *d, t_strategy strat)
 	return ;
 }
 
+void	ft_lstclear(t_stack **lst)
+{
+	t_stack	*temp;
+
+	if (!lst || !*lst)
+		return ;
+	temp = *lst;
+	ft_lstclear(&temp->next);
+	free(temp);
+	*lst = NULL;
+}
+
 int	main(int ac, char **av)
 {
 	t_stack		*stack_a;
@@ -140,14 +145,17 @@ int	main(int ac, char **av)
 	t_dispatch	d;
 
 	strategy = ADAPTIVE;
+	d = (t_dispatch){0};
 	if (ac < 2)
 		return (0);
-	get_flags(&ac, &av, &strategy, &d);
+	if (!get_flags(&ac, &av, &strategy, &d))
+		exit_error(NULL, NULL);
 	stack_a = put_nbr_stack(ac, av);
 	if (!stack_a) // ?
 		return (1);
 	stack_b = NULL;
 	set_run(&stack_a, &stack_b, &d, strategy);
+	ft_lstclear(&stack_a);
 //	quicksort(&stack_a, &stack_b, ft_lstsize(stack_a), &d);
 //	chunk(&stack_a, &stack_b, &d);
 //	turk_sort(&stack_a, &stack_b, &d);

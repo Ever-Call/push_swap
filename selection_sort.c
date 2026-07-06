@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   selection_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 14:34:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/27 14:54:27 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/06 16:16:41 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@ static void	ra_or_rra_n_times(t_stack **a, t_stack **b, int n, t_dispatch *d)
 {
 	while (n > 0)
 	{
-		dispatcher(get_op(OP_RA), d, a, b);//ra(a, NULL);
+		dispatcher(get_op(OP_RA), d, a, b);
 		n--;
 	}
 	while (n < 0)
 	{
-		dispatcher(get_op(OP_RRA), d, a, b);//rra(a, NULL);
+		dispatcher(get_op(OP_RRA), d, a, b);
 		n++;
 	}
 }
@@ -30,7 +30,7 @@ static void	pa_n_times(t_stack **a, t_stack **b, int n, t_dispatch *d)
 {
 	while (n > 0)
 	{
-		dispatcher(get_op(OP_PA), d, a, b);//pa(a, b);
+		dispatcher(get_op(OP_PA), d, a, b);
 		n--;
 	}
 }
@@ -73,7 +73,7 @@ void	selection_sort(t_stack **a, t_stack **b, t_dispatch *d)
 			aux_2 = aux_2->next;
 		}
 		short_path(a, b, &min, d);
-		dispatcher(get_op(OP_PB), d, a, b);//pb(a, b);
+		dispatcher(get_op(OP_PB), d, a, b);
 		aux_1 = *a;
 	}
 	pa_n_times(a, b, ft_lstsize(*b), d);

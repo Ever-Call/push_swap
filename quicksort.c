@@ -32,9 +32,6 @@ static int	get_median(t_stack *stack, int size)
 
 static int	if_size_3(t_stack **a, t_stack **b, int size, t_dispatch *d)
 {
-	// int	lst_size;
-
-	// lst_size = (int)ft_lstsize(*a);
 	if (size <= 3)
 	{
 		short_sort_a(a, b, size, d);
