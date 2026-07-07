@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 18:50:06 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/07 11:13:38 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,9 @@
 static void	bench(t_dispatch *d, t_strategy strategy)
 {
 	char		*str;
-	int			total;
 	t_counters	c;
 
 	c = d->counters;
-	total = c.sa + c.sb + c.ss + c.pa + c.pb + c.ra
-		+ c.rb + c.rr + c.rra + c.rrb + c.rrr;
 	if (d->init_disord < 0.2)
 		str = "Adaptive / O(n^2)";
 	else if (d->init_disord >= 0.2 && d->init_disord < 0.5)
@@ -38,34 +35,9 @@ static void	bench(t_dispatch *d, t_strategy strategy)
 		"\n[BENCH] strategy: %s\n[BENCH] Total ops: %d"
 		"\n[BENCH] sa: %d sb: %d ss: %d pa: %d pb: %d"
 		"\n[BENCH] ra: %d rb: %d rr: %d rra: %d rrb: %d: rrr: %d\n",
-		f_to_integer(d->init_disord), f_to_decimal(d->init_disord), str, total,
+		f_to_int(d->init_disord), f_to_dec(d->init_disord), str, c.total,
 		c.sa, c.sb, c.ss, c.pa, c.pb, c.ra, c.rb, c.rr, c.rra, c.rrb, c.rrr);
 }
-
-// void	print_stacks(t_stack *a, t_stack *b, t_dispatch *d, t_strategy s)
-// {
-// 	t_stack	*walker;
-
-// 	walker = a;
-// 	printf("\n--- ESTADO DA PILHA ---\n");
-// 	printf("A: ");
-// 	while (walker)
-// 	{
-// 		printf("%d ", walker->nbr);
-// 		walker = walker->next;
-// 	}
-// 	printf("\nB: ");
-// 	while (b)
-// 	{
-// 		printf("%d ", b->nbr);
-// 		b = b->next;
-// 	}
-// 	d->current_disord = compute_disorder(&a);
-// 	printf("Desordem inicial = %f%%\n", d->init_disord);
-// 	printf("Desordem final = %f%%\n", d->current_disord);
-// 	printf("Algoritmo final = %s", get_strategy_name(s));
-// 	printf("\n-----------------------\n");
-// }
 
 static int	get_flags(int *ac, char ***av, t_strategy *strategy, t_dispatch *d)
 {

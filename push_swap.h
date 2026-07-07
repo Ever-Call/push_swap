@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 19:24:41 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/07 11:09:49 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,6 @@ typedef struct s_stack
 	int				nbr;
 	int				index;
 	int				pos;
-	int				cost_a;
-	int				cost_b;
-	struct s_stack	*target;
 	struct s_stack	*next;
 }	t_stack;
 
@@ -143,8 +140,8 @@ int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	**ft_split(const char *s, char c);
 int		ft_sqrt(int nb);
 int		ft_isdigit(int c);
-int		f_to_decimal(float num);
-int		f_to_integer(float num);
+int		f_to_dec(float num);
+int		f_to_int(float num);
 void	free_split(char **split);
 void	ft_lstclear(t_stack **lst);
 void	ft_putchar(unsigned char c);

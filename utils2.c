@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 10:58:05 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/05 13:17:42 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/07 11:09:57 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	ft_isdigit(int c)
 	return (0);
 }
 
-int	f_to_decimal(float num)
+int	f_to_dec(float num)
 {
 	int	decimal;
 
@@ -63,7 +63,7 @@ int	f_to_decimal(float num)
 	return (decimal);
 }
 
-int	f_to_integer(float num)
+int	f_to_int(float num)
 {
 	int	integer;
 
