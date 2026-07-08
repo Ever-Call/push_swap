@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_calc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:57:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/06/18 15:07:31 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 13:25:09 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,13 @@ float	compute_disorder(t_stack **stack_a)
 {
 	size_t	mistakes;
 	size_t	total_pairs;
+	t_stack	*aux;
 
 	mistakes = 0;
 	total_pairs = 0;
+	aux = *stack_a;
+	if (aux->next == NULL)
+		return (0.0);
 	calc_disorder(stack_a, &mistakes, &total_pairs);
 	return ((float)mistakes / (float)total_pairs);
 }
