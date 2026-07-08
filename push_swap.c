@@ -6,12 +6,11 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 13:23:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/07 11:13:38 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 12:04:11 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static void	bench(t_dispatch *d, t_strategy strategy)
 {

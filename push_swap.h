@@ -6,7 +6,7 @@
 /*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/07 11:09:49 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 12:55:50 by eguedes-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,6 @@ typedef enum e_estrategy
 	COMPLEX
 }	t_strategy;
 
-typedef void	(*t_op)(t_stack **, t_stack **);
-
 typedef enum e_op_code
 {
 	OP_SA,
@@ -51,6 +49,8 @@ typedef enum e_op_code
 	OP_RRB,
 	OP_RRR
 }	t_op_code;
+
+typedef void	(*t_op)(t_stack **, t_stack **);
 
 typedef struct s_op_en
 {
@@ -105,7 +105,6 @@ void	quicksort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
 
 /* Calculate move */
 
-t_op_en	*get_op(t_op_code code);
 void	sort_3_b_gt_rot(t_stack **a, t_stack **b, t_dispatch *d);
 void	sort_3_b_lt_rot(t_stack **a, t_stack **b, t_dispatch *d);
 void	sort_3_b_lt_sb(t_stack **a, t_stack **b, t_dispatch *d);
@@ -114,6 +113,7 @@ void	sort_3_b_lt(t_stack **a, t_stack **b, t_dispatch *d);
 
 /* Operations */
 
+t_op_en	*get_op(t_op_code code);
 void	dispatcher(t_op_en *entry, t_dispatch *d, t_stack **a, t_stack **b);
 void	sa(t_stack **stack_a, t_stack **stack_b);
 void	sb(t_stack **stack_a, t_stack **stack_b);
