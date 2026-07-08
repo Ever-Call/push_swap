@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_base.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 11:05:02 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 19:24:27 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 14:09:53 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,32 @@ int	validate_num(char *str)
 		str++;
 	}
 	return (1);
+}
+
+void	stack_size_three_sort(t_stack **a, t_stack **b, t_dispatch *d)
+{
+	int	node1;
+	int	node2;
+	int	node3;
+
+	node1 = (*a)->index;
+	node2 = (*a)->next->index;
+	node3 = (*a)->next->next->index;
+	if (node1 < node2 && node2 > node3 && node1 < node3)
+	{
+		dispatcher(get_op(OP_RA), d, a, b);
+		dispatcher(get_op(OP_SA), d, a, b);
+		dispatcher(get_op(OP_RRA), d, a, b);
+	}
+	if (node1 > node2 && node2 < node3 && node1 < node3)
+		dispatcher(get_op(OP_SA), d, a, b);
+	if (node1 < node2 && node2 > node3 && node1 > node3)
+		dispatcher(get_op(OP_RRA), d, a, b);
+	if (node1 > node2 && node2 < node3 && node1 > node3)
+		dispatcher(get_op(OP_RA), d, a, b);
+	if (node1 > node2 && node2 > node3)
+	{
+		dispatcher(get_op(OP_SA), d, a, b);
+		dispatcher(get_op(OP_RRA), d, a, b);
+	}
 }

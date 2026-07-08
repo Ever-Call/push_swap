@@ -6,7 +6,7 @@
 /*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 14:34:09 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 16:16:41 by ecallisa         ###   ########.fr       */
+/*   Updated: 2026/07/08 14:12:00 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,11 @@ void	selection_sort(t_stack **a, t_stack **b, t_dispatch *d)
 	t_stack	*aux_2;
 	t_stack	*min;
 
+	if (ft_lstsize(*a) == 3)
+	{
+		stack_size_three_sort(a, b, d);
+		return ;
+	}
 	aux_1 = *a;
 	while (aux_1)
 	{

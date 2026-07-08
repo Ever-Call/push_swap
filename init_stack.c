@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 16:57:14 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/06 19:26:42 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 14:07:58 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ t_stack	*put_nbr_stack(int ac, char **av)
 {
 	t_stack	*stack_a;
 
-	stack_a = NULL;
+	stack_a = NULL;reset --hard HEAD~1
 	while_put(ac, av, &stack_a);
 	create_index(stack_a);
 	return (stack_a);

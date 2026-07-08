@@ -64,6 +64,11 @@ static void	selection_sort_max(t_stack **a, t_stack **b, t_dispatch *d)
 	t_stack	*aux;
 	t_stack	*max;
 
+	if (ft_lstsize(*a) == 3 && !(*b))
+	{
+		stack_size_three_sort(a, b, d);
+		return ;
+	}
 	while (*b)
 	{
 		max = *b;
@@ -89,7 +94,7 @@ void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_dispatch *d)
 	range = 0;
 	i = 0;
 	chunk = ft_sqrt(ft_lstsize(*stack_a));
-	while (*stack_a)
+	while (*stack_a && chunk)
 	{
 		aux = *stack_a;
 		while (aux && i < chunk + range)

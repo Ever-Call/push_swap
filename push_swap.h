@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eguedes- <eguedes-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ecallisa <ecallisa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/17 12:34:40 by eguedes-          #+#    #+#             */
-/*   Updated: 2026/07/08 12:55:50 by eguedes-         ###   ########.fr       */
+/*   Updated: 2026/07/08 14:12:29 by ecallisa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,7 @@ float	compute_disorder(t_stack **stack_a);
 
 void	short_sort_a(t_stack **a, t_stack **b, int size, t_dispatch *d);
 void	short_sort_b(t_stack **a, t_stack **b, int size, t_dispatch *d);
+void	stack_size_three_sort(t_stack **a, t_stack **b, t_dispatch *d);
 void	selection_sort(t_stack **a, t_stack **b, t_dispatch *d);
 void	chunk_sort(t_stack **stack_a, t_stack **stack_b, t_dispatch *d);
 void	quicksort(t_stack **a, t_stack **b, int size, t_dispatch *d);
